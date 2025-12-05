@@ -1,0 +1,20 @@
+{
+  "name": "health-insights-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@genkit-ai/core": "^0.5.0",
+    "@genkit-ai/firebase": "^0.5.0",
+    "@genkit-ai/vertexai": "^0.5.0",
+    "@google-cloud/bigquery": "^7.3.0",
+    "firebase-functions": "^4.4.1",
+    "zod": "^3.22.4"
+  }
+}

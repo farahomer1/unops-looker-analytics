@@ -1,0 +1,56 @@
+- title: Global Health Policy Insights
+  layout: newspaper
+  elements:
+  - title: Key Performance Indicators
+    type: looker_single_value
+    listen:
+      Year: unified_health_data.year
+      Region: unified_health_data.region
+    elements:
+    - model: global_health_insights
+      explore: unified_health_data
+      measures: [average_life_expectancy]
+      row: 0
+      col: 0
+      width: 8
+      height: 4
+    - model: global_health_insights
+      explore: unified_health_data
+      measures: [average_immunization_rate]
+      row: 0
+      col: 8
+      width: 8
+      height: 4
+    - model: global_health_insights
+      explore: unified_health_data
+      measures: [total_mortality_rate]
+      row: 0
+      col: 16
+      width: 8
+      height: 4
+
+  - title: Immunization Coverage by Country
+    type: looker_map
+    model: global_health_insights
+    explore: unified_health_data
+    dimensions: [country_name]
+    measures: [average_immunization_rate]
+    listen:
+      Year: unified_health_data.year
+    row: 4
+    col: 0
+    width: 16
+    height: 8
+
+  - title: Mortality Rate vs. GDP Over Time
+    type: looker_line
+    model: global_health_insights
+    explore: unified_health_data
+    dimensions: [year]
+    measures: [total_mortality_rate, gdp_yoy_growth]
+    listen:
+      Region: unified_health_data.region
+    row: 4
+    col: 16
+    width: 8
+    height: 8
